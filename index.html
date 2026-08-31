@@ -1,0 +1,1170 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For 13 ♡</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Playfair+Display:ital,wght@400;500;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =========================================
+   BASIC
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f5ece2;
+    color: #4d4038;
+    font-family: "Quicksand", sans-serif;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   INTRO SCREEN
+========================================= */
+
+.intro {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at center, #fff9f2 0%, #f5ece2 70%);
+
+    z-index: 999;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   INTRO TEXT
+========================================= */
+
+.intro-content {
+    text-align: center;
+    position: relative;
+    z-index: 20;
+}
+
+.intro-small {
+    font-family: "Caveat", cursive;
+    font-size: 25px;
+    margin-bottom: 35px;
+    color: #6d5b50;
+}
+
+.intro-small span {
+    opacity: .6;
+}
+
+
+/* =========================================
+   ENVELOPE
+========================================= */
+
+.envelope-wrapper {
+    position: relative;
+    width: 330px;
+    height: 230px;
+
+    margin: auto;
+
+    cursor: pointer;
+
+    z-index: 30;
+
+    transition:
+        transform .4s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-5px);
+}
+
+
+/* envelope body */
+
+.envelope {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 330px;
+    height: 210px;
+
+    background: #d6a19c;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 20px 45px rgba(70, 45, 35, .18);
+
+    overflow: visible;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   LETTER INSIDE
+========================================= */
+
+.letter-inside {
+    position: absolute;
+
+    left: 25px;
+    bottom: 15px;
+
+    width: 280px;
+    height: 185px;
+
+    background: #fffaf2;
+
+    padding: 25px;
+
+    text-align: center;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 26px;
+
+    box-shadow:
+        0 5px 15px rgba(60, 40, 30, .12);
+
+    z-index: 1;
+
+    transition:
+        transform 1.1s cubic-bezier(.22, .61, .36, 1);
+}
+
+.envelope-wrapper.open .letter-inside {
+    transform: translateY(-145px);
+}
+
+
+/* =========================================
+   ENVELOPE TRIANGLES
+========================================= */
+
+.envelope-left {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top: 105px solid transparent;
+    border-bottom: 105px solid transparent;
+    border-left: 165px solid #c88e88;
+
+    z-index: 5;
+}
+
+.envelope-right {
+    position: absolute;
+
+    bottom: 0;
+    right: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top: 105px solid transparent;
+    border-bottom: 105px solid transparent;
+    border-right: 165px solid #c88e88;
+
+    z-index: 5;
+}
+
+.envelope-bottom {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-bottom: 115px solid #d19a94;
+
+    z-index: 6;
+}
+
+
+/* =========================================
+   FLAP
+========================================= */
+
+.flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-top: 125px solid #e1ada7;
+
+    transform-origin: top center;
+
+    transition:
+        transform 1s cubic-bezier(.22, .61, .36, 1);
+
+    z-index: 10;
+}
+
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+}
+
+
+/* =========================================
+   WAX SEAL
+========================================= */
+
+.seal {
+    position: absolute;
+
+    top: 83px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 30%,
+        #b65c63,
+        #873e46);
+
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 5px 12px rgba(80, 30, 35, .25);
+
+    z-index: 15;
+
+    transition:
+        opacity .5s ease,
+        transform .7s ease;
+}
+
+.envelope-wrapper.open .seal {
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        scale(1.5)
+        rotate(20deg);
+}
+
+
+/* =========================================
+   CLICK TEXT
+========================================= */
+
+.open-message {
+    margin-top: 55px;
+
+    font-family: "Caveat", cursive;
+
+    font-size: 25px;
+
+    color: #68574d;
+
+    animation:
+        gentleFloat 2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+}
+
+
+/* =========================================
+   FLOATING PETALS
+========================================= */
+
+.petal {
+    position: fixed;
+
+    top: -30px;
+
+    font-size: 20px;
+
+    pointer-events: none;
+
+    animation:
+        fall linear forwards;
+
+    opacity: .6;
+
+    z-index: 5;
+}
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   MAIN LETTER PAGE
+========================================= */
+
+.page {
+    min-height: 100vh;
+
+    padding: 70px 20px;
+
+    overflow-y: auto;
+
+    display: flex;
+    justify-content: center;
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.page.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   PAPER
+========================================= */
+
+.paper {
+
+    width: min(850px, 100%);
+
+    background: #fffaf3;
+
+    padding:
+        80px
+        clamp(30px, 8vw, 90px);
+
+    position: relative;
+
+    box-shadow:
+        0 15px 50px rgba(70, 50, 40, .13);
+
+    border:
+        1px solid rgba(100,70,50,.08);
+}
+
+
+/* paper border */
+
+.paper::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 18px;
+
+    border:
+        1px solid rgba(120,80,70,.12);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   FLOWERS
+========================================= */
+
+.corner {
+
+    position: absolute;
+
+    font-size: 30px;
+
+    opacity: .65;
+
+}
+
+.corner.top-left {
+    top: 25px;
+    left: 30px;
+}
+
+.corner.top-right {
+    top: 25px;
+    right: 30px;
+}
+
+.corner.bottom-left {
+    bottom: 25px;
+    left: 30px;
+}
+
+.corner.bottom-right {
+    bottom: 25px;
+    right: 30px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.small-title {
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: 12px;
+
+    opacity: .5;
+
+    margin-bottom: 25px;
+
+}
+
+.title {
+
+    text-align: center;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-style: italic;
+
+    font-weight: 500;
+
+    font-size:
+        clamp(42px, 8vw, 65px);
+
+    margin: 0;
+
+}
+
+.subtitle {
+
+    text-align: center;
+
+    font-family:
+        "Caveat",
+        cursive;
+
+    font-size: 25px;
+
+    opacity: .7;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.divider {
+
+    text-align: center;
+
+    margin:
+        45px
+        0;
+
+    letter-spacing: 10px;
+
+    opacity: .5;
+
+}
+
+
+/* =========================================
+   LETTER
+========================================= */
+
+.letter {
+
+    font-family:
+        "Caveat",
+        cursive;
+
+    font-size:
+        clamp(22px, 3vw, 27px);
+
+    line-height: 1.7;
+
+}
+
+.letter p {
+
+    margin:
+        0
+        0
+        28px;
+
+}
+
+.greeting {
+
+    font-size: 34px;
+
+}
+
+
+/* =========================================
+   IMPORTANT WORDS
+========================================= */
+
+.highlight {
+
+    font-weight: 700;
+
+    color: #96555b;
+
+}
+
+
+/* =========================================
+   ENDING
+========================================= */
+
+.ending {
+
+    margin-top: 70px;
+
+    padding-top: 50px;
+
+    border-top:
+        1px dashed
+        rgba(80,60,50,.25);
+
+    text-align: center;
+
+}
+
+.ending-title {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 35px;
+
+    font-style: italic;
+
+}
+
+.question {
+
+    font-family:
+        "Caveat",
+        cursive;
+
+    font-size: 31px;
+
+    margin:
+        25px 0;
+
+}
+
+.big-heart {
+
+    font-size: 50px;
+
+    animation:
+        heartbeat 1.5s infinite;
+
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+
+}
+
+.signature {
+
+    font-family:
+        "Caveat",
+        cursive;
+
+    font-size: 32px;
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================
+   MUSIC BUTTON
+========================================= */
+
+.music-button {
+
+    position: fixed;
+
+    bottom: 22px;
+    right: 22px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #9d4d52;
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.15);
+
+    z-index: 100;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .envelope-wrapper {
+
+        transform: scale(.82);
+
+    }
+
+    .envelope-wrapper:hover {
+
+        transform:
+            scale(.82)
+            translateY(-5px);
+
+    }
+
+    .paper {
+
+        padding:
+            60px
+            27px;
+
+    }
+
+    .paper::before {
+
+        inset: 9px;
+
+    }
+
+    .corner {
+
+        font-size: 22px;
+
+    }
+
+    .letter {
+
+        font-size: 22px;
+
+    }
+
+    .greeting {
+
+        font-size: 29px;
+
+    }
+
+    .page {
+
+        padding:
+            25px
+            10px;
+
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY / CLICK FIX
+========================================= */
+
+.envelope-wrapper,
+.envelope-wrapper * {
+
+    cursor: pointer;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     OPENING
+========================================= -->
+
+
+
+            <div class="envelope">
+
+                <div class="envelope-left"></div>
+
+                <div class="envelope-right"></div>
+
+                <div class="envelope-bottom"></div>
+
+                <div class="flap"></div>
+
+            </div>
+
+
+            <div class="seal">
+
+                13
+
+            </div>
+
+        </div>
+
+
+        <div class="open-message">
+
+            tap the letter to open ♡
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     LETTER
+========================================= -->
+
+<main
+    class="page"
+    id="page"
+>
+
+<div class="paper">
+
+
+    <div class="corner top-left">
+        🌷
+    </div>
+
+    <div class="corner top-right">
+        🌸
+    </div>
+
+    <div class="corner bottom-left">
+        🌼
+    </div>
+
+    <div class="corner bottom-right">
+        🌷
+    </div>
+
+
+
+
+    <!-- =========================================
+         YOUR CONFESSION
+    ========================================== -->
+
+    <article class="letter">
+
+
+        <p class="greeting">
+
+          13
+
+        </p>
+
+
+        <p>
+
+           hii beh,
+naalala mo ba nung fam day nung gr 11 tayo, su sige mong apot kung sisay si 13 (alam ko hindi mo na yan maalala)
+tas sabi ko naman nun na saka ko sasabihin kung sino si 13 pag naka graduate na tayo ng gr 12 
+so ito na HAHHAHA
+
+        </p>
+          actually, matagal ko na itong ginawa na message (ta aram ko pag dumating na yung araw na garu maga “confess” na ako saimo, di ko na nyan alam kung paano yung pasunod sunod na gusto ko sabihin so ito HAHHAHAHA)
+
+        <p>
+
+            First of all, oo, ikaw nga si
+            <span class="highlight">13</span>.
+
+        </p>
+ito sige alam ko tatanong ka nyan kung bakit “13” hahahah so ano pirmi ka baga kato naga taram ki 67, kaya para di sana halata na i-code name sayo, naisip ko 6+7 edi 13 blahblahblah ang corny alam ko🫠 tapos actually hindi ko naman alam na yung dati pala na jersey number mo is 13, dae ko lang kaya tiga pansin su wallpaper mo nun and pati yung pfp mo sa ig🙏
+
+        <p>
+
+            pero anyway, di ko lang alam kung halata mo man (which I figure oo). wala nga talaga akong balak magka gusto sayo nun and random lang dumating yung feelings ko pero basta nalaman ko nalang na may nararamdaman akong kakaiba towards you. 
+baka kasi dahil parati tayo naga usap? naga interact? basta hahaha ewan dahil doon naging “close” nga diba tayo. 
+wala talagang specific na reason kung ba’t nagustuhan kita, pero basta parang hindi kumpleto araw ko pag di kita nakausap kahit isang beses and ewan ko din kung bakit ganun yung way of thinking ko.
+
+        </p>
+
+and ito, kaya ayaw ko nga mag confess dati kasi (well base sa mga tiga repost ko noon) ayaw ko masira yung friendship natin. and, yung nakaka ano lang is.. sapat na ako sa relationship natin as “friends” lang. 
+like, sige, ito iniisip ko na 2 scenarios hahshhshaha 
+kung nag confess ako, and kung sakali tig reciprocate mo feelings ko, edi magiging m.u na tayo nyan basically.. well dahil sa palpak ako sa love life, alam ko naman kung ano mangyayari. 
+kung tig reject mo naman nga ako, edi ayun na nga diba yung awkwardness, and alam ko maaapektuhan nyan yung friendship natin blahblah and anyway, alam ko din naman na kahit ikaw ayaw mo din naman magkaroon ng love life ulit. which that led me to think na ano pa man ba yung point kung maga confess na ako sayo nung gr 11 if alam ko naman kung ano yung most likely na sasabihin mo saakin in return? 
+andd, kapag ganun nga nag confess na ako nung gr 11, di ako makaka takas nyan sayo kasi magkaklase parin tayo pag gr 12 hahahah kaya ayun hindi nga talaga ako nag confess.
+yung mga times naman na nag sabi ako nun na “hindi ko na crush si 13”, bruhz mahirap ka nun i-uncrush kasi parati nga tayo naga interact and idk kung ano pa yung reasons 
+
+
+        <p>
+pero, hahahahahah ewan ko ba dati pero may times na napapa asa ako sayo. yung the way ka kasi mag interact saakin parang.. basta ano “touchy” kung para saakin. napapa isip ako sa mga times na yun pero knowing your personality, ganun ka din naman sa ibang tao and hindi man lang ako yung tiga asar asar mo and basta yung pagka clingy mo, ganyan (and oo nakikita ko din naman yun). so syempre yung hopes ko nahihila lang naman pababa. 
+and also yung mga times na parati ka naga chat sa’kin. ik naman na most of the times about school yun, pero even the most random of topics is napag uusapan natin and little by little, mas nakikilala kita. I find you funny, smart (oo madami ka alam), caring ka din at times, and a plus nalang ig na pogi ka (🙄). those are the things I find attractive in you which I can merely say in words pero yung feelings ko is hindi ko talaga ma-explain ng maayos hahaha. 
+           
+
+        </p>
+sa dami dami kong sinabi, basically this just serves as parang closure (?? ewan ko kung tamang word yun pero anyway), meaning I just want to say the unsaid words na gustong gusto ko na i-let out after ilang months or maybe even a year hahahha 
+and well, although I will not deny nga na nagkaroon ako ng feelings sayo, mas gusto ko na maging kaibigan lang kita and nothing more.
+
+        <p>
+P.S 
+di naman ako naga expect na mag reply ka ng ganitong kahaba hahahha or even replying regarding dito (well, that’s up to you).
+   
+
+
+    </article>
+
+
+
+    <!-- =========================================
+         END
+    ========================================== -->
+
+    <section class="ending">
+
+
+
+        </div>
+
+
+        <div class="big-heart">
+
+            ♡
+
+        </div>
+
+
+        <div class="signature">
+
+            — Dylanne
+
+        </div>
+
+    </section>
+
+
+</div>
+
+</main>
+
+
+
+
+<script>
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const envelope =
+    document.getElementById("envelope");
+
+const intro =
+    document.getElementById("intro");
+
+const page =
+    document.getElementById("page");
+
+
+
+/* =========================================
+   OPEN LETTER
+========================================= */
+
+let opened = false;
+
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+
+    /* Open envelope */
+
+    envelope.classList.add("open");
+
+
+    /* Remove click instruction */
+
+    document.querySelector(".open-message").style.opacity = "0";
+
+
+    /* Create petals */
+
+    createPetals();
+
+
+    /* Move to actual letter */
+
+    setTimeout(() => {
+
+        intro.classList.add("hide");
+
+        document.body.style.overflow = "auto";
+
+        page.classList.add("show");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 1300);
+
+}
+
+
+/* =========================================
+   CLICK ANYWHERE ON ENVELOPE
+========================================= */
+
+envelope.addEventListener(
+    "click",
+    openLetter
+);
+
+
+
+/* =========================================
+   PETALS
+========================================= */
+
+function createPetals() {
+
+    const symbols = [
+        "🌸",
+        "🌷",
+        "♡",
+        "✿"
+    ];
+
+
+    for (
+        let i = 0;
+        i < 18;
+        i++
+    ) {
+
+        const petal =
+            document.createElement("div");
+
+
+        petal.className = "petal";
+
+
+        petal.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random()
+                    * symbols.length
+                )
+            ];
+
+
+        petal.style.left =
+            Math.random() * 100 + "vw";
+
+
+        petal.style.animationDuration =
+            (5 + Math.random() * 6) + "s";
+
+
+        petal.style.animationDelay =
+            Math.random() * 2 + "s";
+
+
+        document.body.appendChild(petal);
+
+
+        setTimeout(() => {
+
+            petal.remove();
+
+        }, 12000);
+
+    }
+
+}
+
+
+
+/* =========================================
+   MUSIC
+========================================= */
+
+const music =
+    document.getElementById("music");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+let playing = false;
+
+
+musicButton.addEventListener(
+    "click",
+    function(event) {
+
+        event.stopPropagation();
+
+
+        if (!music.src) {
+
+            alert(
+                "No music has been added yet ♡"
+            );
+
+            return;
+
+        }
+
+
+        if (playing) {
+
+            music.pause();
+
+            musicButton.textContent =
+                "♫";
+
+            playing = false;
+
+        }
+
+        else {
+
+            music.play();
+
+            musicButton.textContent =
+                "❚❚";
+
+            playing = true;
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
+```
